@@ -1,0 +1,13 @@
+{
+  "title": "Test 3 Album",
+  "description": "A tiny placeholder set to preview the portfolio UI.",
+  "date": "2026-07-10",
+  "location": "Studio",
+  "camera": "Sony A7 IV",
+  "lens": "35mm f/1.8",
+  "thumbnail": "0af1512bb3cd7d131431f29a8fcce574.jpg",
+  "featured": true,
+  "tags": [
+    "Test 3"
+  ]
+}
