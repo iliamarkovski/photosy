@@ -10,7 +10,8 @@
     "start": "next start",
     "lint": "eslint",
     "validate:photography": "node scripts/validate-photography.mjs",
-    "validate:i18n": "node scripts/validate-i18n.mjs"
+    "validate:i18n": "node scripts/validate-i18n.mjs",
+    "prepare": "husky"
   },
   "dependencies": {
     "jszip": "^3.10.1",
@@ -26,6 +27,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.10",
+    "husky": "^9.1.7",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
