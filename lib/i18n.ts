@@ -33,6 +33,9 @@ type Dictionary = {
     albumNotFound: string;
     albumNotFoundDescription: string;
     backToPhotography: string;
+    downloadAll: string;
+    downloading: string;
+    downloadFailed: string;
     emptyAlbum: string;
     noThumbnail: string;
     unknownLocation: string;
@@ -84,6 +87,9 @@ const dictionaries: Record<Locale, Dictionary> = {
       albumNotFound: "Album not found",
       albumNotFoundDescription: "This album does not exist or has not been generated yet.",
       backToPhotography: "Back to photography",
+      downloadAll: "Download all",
+      downloading: "Preparing ZIP...",
+      downloadFailed: "Unable to generate ZIP for this album.",
       emptyAlbum: "This album is empty. Add image files to the folder and rebuild.",
       noThumbnail: "No thumbnail available",
       unknownLocation: "Unknown location",
@@ -133,6 +139,9 @@ const dictionaries: Record<Locale, Dictionary> = {
       albumNotFound: "Албумът не е намерен",
       albumNotFoundDescription: "Този албум не съществува или все още не е генериран.",
       backToPhotography: "Обратно към фотография",
+      downloadAll: "Изтегли всички",
+      downloading: "Подготвяне на ZIP...",
+      downloadFailed: "Неуспешно генериране на ZIP за този албум.",
       emptyAlbum: "Този албум е празен. Добавете снимки в папката и стартирайте отново build.",
       noThumbnail: "Няма налична миниатюра",
       unknownLocation: "Неизвестна локация",

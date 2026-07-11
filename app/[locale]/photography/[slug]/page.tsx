@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { AlbumHeader } from "@/components/photography/AlbumHeader";
 import { Breadcrumbs } from "@/components/photography/Breadcrumbs";
+import { DownloadAlbumButton } from "@/components/photography/DownloadAlbumButton";
 import { GalleryGrid } from "@/components/photography/GalleryGrid";
 import { Metadata as AlbumMetadataDetails } from "@/components/photography/Metadata";
 import { getDictionary, isLocale, supportedLocales, type Locale } from "@/lib/i18n";
@@ -95,7 +96,8 @@ export default async function LocalizedAlbumPage({ params }: PageProps) {
 
       <GalleryGrid albumTitle={album.metadata.title} images={album.images} locale={typedLocale} />
 
-      <div className="border-t border-black/10 pt-8 dark:border-white/10">
+      <div className="flex flex-wrap items-center gap-3 border-t border-black/10 pt-8 dark:border-white/10">
+        <DownloadAlbumButton albumTitle={album.metadata.title} images={album.images} locale={typedLocale} />
         <Link
           href={`/${typedLocale}/photography`}
           className="inline-flex rounded-full border border-black/10 bg-white/70 px-5 py-2 text-sm font-medium transition-colors hover:bg-white dark:border-white/10 dark:bg-zinc-900/70 dark:hover:bg-zinc-900"
