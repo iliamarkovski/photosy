@@ -1,4 +1,4 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+This is a [Next.js](https://nextjs.org) App Router project with a fully static, filesystem-driven photography portfolio.
 
 ## Getting Started
 
@@ -14,23 +14,67 @@ pnpm dev
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) and visit `/photography`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Filesystem Album Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Create album folders under:
 
-## Learn More
+```text
+content/photography/
+```
 
-To learn more about Next.js, take a look at the following resources:
+Example:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```text
+content/
+	photography/
+		iceland-roadtrip/
+			metadata.json
+			cover.jpg
+			image01.jpg
+			image02.jpg
+		tokyo-night/
+			metadata.json
+			cover.jpg
+			image01.jpg
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Each folder is discovered automatically at build time and generates:
 
-## Deploy on Vercel
+- `/photography`
+- `/photography/[slug]`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+No CMS, no database, no API routes.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+At build time, content/photography is mirrored into public/content/photography so images remain fully static and compatible with Next Image optimization.
+
+## metadata.json format
+
+```json
+{
+	"title": "Iceland Roadtrip",
+	"description": "Driving around Iceland during winter.",
+	"date": "2025-02-18",
+	"location": "Iceland",
+	"camera": "Sony A7 IV",
+	"lens": "24-70 GM II",
+	"thumbnail": "cover.jpg",
+	"featured": true,
+	"tags": ["Landscape", "Snow", "Travel"]
+}
+```
+
+The slug field is optional. If omitted, the folder name is used as the route slug.
+
+If metadata is missing or partial, sensible fallbacks are used.
+
+## Build
+
+Running `pnpm build` statically generates all discovered album pages.
+
+## Notes
+
+- Data layer lives in `lib/photography.ts`
+- Shared types live in `types/photography.ts`
+- Reusable UI components are in `components/photography/`
