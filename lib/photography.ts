@@ -49,6 +49,11 @@ function normalizeString(value: unknown, fallback = ""): string {
   return trimmed.length > 0 ? trimmed : fallback;
 }
 
+function normalizeOptionalString(value: unknown): string | undefined {
+  const normalized = normalizeString(value);
+  return normalized.length > 0 ? normalized : undefined;
+}
+
 function normalizeStringArray(value: unknown): string[] {
   if (!Array.isArray(value)) {
     return [];
@@ -69,6 +74,7 @@ function createFallbackMetadata(folderName: string): AlbumMetadata {
     camera: "",
     lens: "",
     thumbnail: "",
+    password: undefined,
     tags: [],
   };
 }
@@ -99,6 +105,7 @@ function parseMetadata(
     camera: normalizeString(raw.camera),
     lens: normalizeString(raw.lens),
     thumbnail: thumbnailExists ? thumbnail : "",
+    password: normalizeOptionalString(raw.password),
     tags: normalizeStringArray(raw.tags),
   };
 }

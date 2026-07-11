@@ -7,6 +7,7 @@ export interface AlbumMetadata {
   camera: string;
   lens: string;
   thumbnail: string;
+  password?: string;
   tags: string[];
 }
 

@@ -9,6 +9,7 @@ type Dictionary = {
   nav: {
     home: string;
     photography: string;
+    protectedPhotography: string;
   };
   home: {
     tagline: string;
@@ -34,6 +35,15 @@ type Dictionary = {
     downloadAll: string;
     downloading: string;
     downloadFailed: string;
+    protectedPageTitle: string;
+    protectedPageDescription: string;
+    protectedNoMatches: string;
+    protectedNoAlbums: string;
+    passwordLabel: string;
+    passwordPlaceholder: string;
+    unlockButton: string;
+    wrongPassword: string;
+    openAlbumPage: string;
     emptyAlbum: string;
     noThumbnail: string;
     unknownLocation: string;
@@ -59,6 +69,7 @@ const dictionaries: Record<Locale, Dictionary> = {
     nav: {
       home: "Home",
       photography: "Photography",
+      protectedPhotography: "Protected Photography",
     },
     home: {
       tagline: "Static, filesystem-driven portfolio galleries.",
@@ -69,7 +80,7 @@ const dictionaries: Record<Locale, Dictionary> = {
       description:
         "Albums are generated at build time by reading folders in public/content/photography. Add a new folder with images and metadata.json, then run next build.",
       emptyAlbums:
-        "No albums found. Create folders in content/photography to generate this page.",
+        "No albums found. Create folders in public/content/photography to generate this page.",
       filterByTitle: "Filter by title",
       searchPlaceholder: "Search album title",
       sort: "Sort",
@@ -86,6 +97,15 @@ const dictionaries: Record<Locale, Dictionary> = {
       downloadAll: "Download all",
       downloading: "Preparing ZIP...",
       downloadFailed: "Unable to generate ZIP for this album.",
+      protectedPageTitle: "Protected photography",
+      protectedPageDescription: "Enter an album password to reveal protected images.",
+      protectedNoMatches: "No protected album matches this password.",
+      protectedNoAlbums: "No protected albums are currently configured.",
+      passwordLabel: "Password",
+      passwordPlaceholder: "Enter album password",
+      unlockButton: "Unlock album",
+      wrongPassword: "Incorrect password. Please try again.",
+      openAlbumPage: "Open album page",
       emptyAlbum: "This album is empty. Add image files to the folder and rebuild.",
       noThumbnail: "No thumbnail available",
       unknownLocation: "Unknown location",
@@ -109,6 +129,7 @@ const dictionaries: Record<Locale, Dictionary> = {
     nav: {
       home: "Начало",
       photography: "Фотография",
+      protectedPhotography: "Защитена фотография",
     },
     home: {
       tagline: "Статични портфолио галерии, генерирани от файловата система.",
@@ -119,7 +140,7 @@ const dictionaries: Record<Locale, Dictionary> = {
       description:
         "Албумите се генерират при build чрез прочитане на папките в public/content/photography. Добавете нова папка със снимки и metadata.json, след което стартирайте next build.",
       emptyAlbums:
-        "Няма намерени албуми. Създайте папки в content/photography, за да се генерира тази страница.",
+        "Няма намерени албуми. Създайте папки в public/content/photography, за да се генерира тази страница.",
       filterByTitle: "Филтър по заглавие",
       searchPlaceholder: "Търсене по заглавие на албум",
       sort: "Сортиране",
@@ -136,6 +157,15 @@ const dictionaries: Record<Locale, Dictionary> = {
       downloadAll: "Изтегли всички",
       downloading: "Подготвяне на ZIP...",
       downloadFailed: "Неуспешно генериране на ZIP за този албум.",
+      protectedPageTitle: "Защитена фотография",
+      protectedPageDescription: "Въведете парола за албум, за да видите защитените снимки.",
+      protectedNoMatches: "Няма защитен албум с тази парола.",
+      protectedNoAlbums: "В момента няма конфигурирани защитени албуми.",
+      passwordLabel: "Парола",
+      passwordPlaceholder: "Въведете парола за албума",
+      unlockButton: "Отключи албума",
+      wrongPassword: "Грешна парола. Моля, опитайте отново.",
+      openAlbumPage: "Отвори страницата на албума",
       emptyAlbum: "Този албум е празен. Добавете снимки в папката и стартирайте отново build.",
       noThumbnail: "Няма налична миниатюра",
       unknownLocation: "Неизвестна локация",

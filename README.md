@@ -59,13 +59,24 @@ No CMS, no database, no API routes.
 	"camera": "Sony A7 IV",
 	"lens": "24-70 GM II",
 	"thumbnail": "cover.jpg",
+	"password": "secret123",
 	"tags": ["Landscape", "Snow", "Travel"]
 }
 ```
 
 The slug field is optional. If omitted, the folder name is used as the route slug.
+The password field is optional. When present, the album can be accessed through the protected page with password input.
 
 If metadata is missing or partial, sensible fallbacks are used.
+
+## Protected Albums
+
+- Localized pages:
+	- `/en/protected-photography`
+	- `/bg/protected-photography`
+- Legacy redirect:
+	- `/protected-photography` redirects to `/en/protected-photography`
+- Entering a matching album password reveals images from albums that use that password.
 
 ## Build
 
