@@ -1,15 +1,15 @@
+"use client";
+
 import Link from "next/link";
+import { useParams } from "next/navigation";
 
-import { getDictionary, isLocale, type Locale } from "@/lib/i18n";
+import { defaultLocale, getDictionary, isLocale, type Locale } from "@/lib/i18n";
 
-type NotFoundProps = {
-  params?: Promise<{ locale?: string }>;
-};
-
-export default async function LocalizedAlbumNotFound({ params }: NotFoundProps) {
-  const resolved = params ? await params : undefined;
-  const localeCandidate = resolved?.locale ?? "";
-  const typedLocale: Locale = isLocale(localeCandidate) ? localeCandidate : "en";
+export default function LocalizedAlbumNotFound() {
+  const params = useParams<{ locale?: string | string[] }>();
+  const localeParam = params?.locale;
+  const localeCandidate = Array.isArray(localeParam) ? localeParam[0] : localeParam ?? "";
+  const typedLocale: Locale = isLocale(localeCandidate) ? localeCandidate : defaultLocale;
   const dict = getDictionary(typedLocale);
 
   return (
