@@ -83,10 +83,6 @@ async function validateAlbum(albumPath, albumName) {
     issues.push("metadata.slug must be a non-empty string when provided");
   }
 
-  if (typeof metadata.featured !== "boolean") {
-    issues.push("metadata.featured must be a boolean");
-  }
-
   if (!Array.isArray(metadata.tags)) {
     issues.push("metadata.tags must be an array of strings");
   } else if (metadata.tags.some((tag) => typeof tag !== "string" || tag.trim() === "")) {

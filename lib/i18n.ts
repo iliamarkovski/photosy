@@ -17,8 +17,6 @@ type Dictionary = {
   photography: {
     title: string;
     description: string;
-    featuredSingular: string;
-    featuredPlural: string;
     emptyAlbums: string;
     filterByTitle: string;
     searchPlaceholder: string;
@@ -70,8 +68,6 @@ const dictionaries: Record<Locale, Dictionary> = {
       title: "Photography",
       description:
         "Albums are generated at build time by reading folders in public/content/photography. Add a new folder with images and metadata.json, then run next build.",
-      featuredSingular: "featured album",
-      featuredPlural: "featured albums",
       emptyAlbums:
         "No albums found. Create folders in content/photography to generate this page.",
       filterByTitle: "Filter by title",
@@ -122,8 +118,6 @@ const dictionaries: Record<Locale, Dictionary> = {
       title: "Фотография",
       description:
         "Албумите се генерират при build чрез прочитане на папките в public/content/photography. Добавете нова папка със снимки и metadata.json, след което стартирайте next build.",
-      featuredSingular: "акцентиран албум",
-      featuredPlural: "акцентирани албума",
       emptyAlbums:
         "Няма намерени албуми. Създайте папки в content/photography, за да се генерира тази страница.",
       filterByTitle: "Филтър по заглавие",

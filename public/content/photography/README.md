@@ -26,7 +26,6 @@ Example:
   "camera": "Sony A7 IV",
   "lens": "24-70 GM II",
   "thumbnail": "cover.jpg",
-  "featured": true,
   "tags": ["Landscape", "Snow", "Travel"]
 }
 ```
@@ -40,6 +39,5 @@ Field notes:
 - camera: Camera body used.
 - lens: Lens used.
 - thumbnail: File name of cover image inside the same album folder.
-- featured: Boolean used for featured album helpers.
 - tags: Array of labels.
 - slug: Optional. If omitted, the album folder name is used as the route slug.

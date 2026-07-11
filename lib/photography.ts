@@ -69,7 +69,6 @@ function createFallbackMetadata(folderName: string): AlbumMetadata {
     camera: "",
     lens: "",
     thumbnail: "",
-    featured: false,
     tags: [],
   };
 }
@@ -100,7 +99,6 @@ function parseMetadata(
     camera: normalizeString(raw.camera),
     lens: normalizeString(raw.lens),
     thumbnail: thumbnailExists ? thumbnail : "",
-    featured: typeof raw.featured === "boolean" ? raw.featured : false,
     tags: normalizeStringArray(raw.tags),
   };
 }
@@ -196,11 +194,6 @@ export async function getAlbum(slug: string): Promise<Album | null> {
 export async function getAlbumImages(slug: string): Promise<string[]> {
   const album = await getAlbum(slug);
   return album?.images ?? [];
-}
-
-export async function getFeaturedAlbums(): Promise<Album[]> {
-  const albums = await getAllAlbums();
-  return albums.filter((album) => album.metadata.featured);
 }
 
 export async function getAdjacentAlbums(slug: string): Promise<{

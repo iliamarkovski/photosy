@@ -5,7 +5,7 @@ import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { AlbumsExplorer } from "@/components/photography/AlbumsExplorer";
 import { Breadcrumbs } from "@/components/photography/Breadcrumbs";
 import { getDictionary, isLocale, supportedLocales, type Locale } from "@/lib/i18n";
-import { getAllAlbums, getFeaturedAlbums } from "@/lib/photography";
+import { getAllAlbums } from "@/lib/photography";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -46,7 +46,7 @@ export default async function LocalizedPhotographyPage({ params }: PageProps) {
 
   const typedLocale = locale as Locale;
   const dict = getDictionary(typedLocale);
-  const [albums, featuredAlbums] = await Promise.all([getAllAlbums(), getFeaturedAlbums()]);
+  const albums = await getAllAlbums();
 
   return (
     <main className="mx-auto w-full max-w-[1700px] space-y-12 px-5 py-12 md:px-10 md:py-16">
@@ -67,11 +67,6 @@ export default async function LocalizedPhotographyPage({ params }: PageProps) {
         <p className="max-w-3xl text-base text-zinc-600 md:text-lg dark:text-zinc-300">
           {dict.photography.description}
         </p>
-        {featuredAlbums.length > 0 ? (
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">
-            {featuredAlbums.length} {featuredAlbums.length === 1 ? dict.photography.featuredSingular : dict.photography.featuredPlural}.
-          </p>
-        ) : null}
       </section>
 
       {albums.length === 0 ? (

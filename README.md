@@ -59,7 +59,6 @@ No CMS, no database, no API routes.
 	"camera": "Sony A7 IV",
 	"lens": "24-70 GM II",
 	"thumbnail": "cover.jpg",
-	"featured": true,
 	"tags": ["Landscape", "Snow", "Travel"]
 }
 ```
