@@ -10,7 +10,9 @@ export const dynamic = "force-static";
 
 export async function generateStaticParams() {
   const albums = await getAllAlbums();
-  return albums.map((album) => ({ slug: album.metadata.slug }));
+  return albums
+    .filter((album) => !album.metadata.password)
+    .map((album) => ({ slug: album.metadata.slug }));
 }
 
 export default async function LegacyAlbumPage({ params }: PageProps) {

@@ -19,9 +19,10 @@ export const dynamic = "force-static";
 
 export async function generateStaticParams() {
   const albums = await getAllAlbums();
+  const publicAlbums = albums.filter((album) => !album.metadata.password);
 
   return supportedLocales.flatMap((locale) =>
-    albums.map((album) => ({ locale, slug: album.metadata.slug })),
+    publicAlbums.map((album) => ({ locale, slug: album.metadata.slug })),
   );
 }
 
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const dict = getDictionary(typedLocale ?? "en");
   const album = await getAlbumByLocale(typedLocale ?? "en", slug);
 
-  if (!album) {
+  if (!album || album.metadata.password) {
     return {
       title: dict.photography.albumNotFound,
       description: dict.metadata.albumNotFoundDescription,
@@ -70,7 +71,7 @@ export default async function LocalizedAlbumPage({ params }: PageProps) {
   const dict = getDictionary(typedLocale);
   const album = await getAlbumByLocale(typedLocale, slug);
 
-  if (!album) {
+  if (!album || album.metadata.password) {
     notFound();
   }
 
