@@ -1,0 +1,58 @@
+{
+  "languageName": "Български",
+  "nav": {
+    "home": "Начало",
+    "photography": "Фотография",
+    "protectedPhotography": "Защитена фотография"
+  },
+  "home": {
+    "tagline": "Статични портфолио галерии, генерирани от файловата система.",
+    "cta": "Виж фотографиите"
+  },
+  "photography": {
+    "title": "Фотография",
+    "description": "Албумите се генерират при build чрез прочитане на папките в public/content/photography. Добавете нова папка със снимки и metadata.json, след което стартирайте next build.",
+    "emptyAlbums": "Няма намерени албуми. Създайте папки в public/content/photography, за да се генерира тази страница.",
+    "filterByTitle": "Филтър по заглавие",
+    "searchPlaceholder": "Търсене по заглавие на албум",
+    "sort": "Сортиране",
+    "sortDateDesc": "Дата (Най-нови първо)",
+    "sortDateAsc": "Дата (Най-стари първо)",
+    "sortNameAsc": "Име (А-Я)",
+    "sortNameDesc": "Име (Я-А)",
+    "noFilterResults": "Няма албуми, които отговарят на филтъра.",
+    "previousAlbum": "Предишен албум",
+    "nextAlbum": "Следващ албум",
+    "albumNotFound": "Албумът не е намерен",
+    "albumNotFoundDescription": "Този албум не съществува или все още не е генериран.",
+    "backToPhotography": "Обратно към фотография",
+    "downloadAll": "Изтегли всички",
+    "downloading": "Подготвяне на ZIP...",
+    "downloadFailed": "Неуспешно генериране на ZIP за този албум.",
+    "protectedPageTitle": "Защитена фотография",
+    "protectedPageDescription": "Въведете парола за албум, за да видите защитените снимки.",
+    "protectedNoMatches": "Няма защитен албум с тази парола.",
+    "protectedNoAlbums": "В момента няма конфигурирани защитени албуми.",
+    "passwordLabel": "Парола",
+    "passwordPlaceholder": "Въведете парола за албума",
+    "unlockButton": "Отключи албума",
+    "wrongPassword": "Грешна парола. Моля, опитайте отново.",
+    "openAlbumPage": "Отвори страницата на албума",
+    "emptyAlbum": "Този албум е празен. Добавете снимки в папката и стартирайте отново build.",
+    "noThumbnail": "Няма налична миниатюра",
+    "unknownLocation": "Неизвестна локация",
+    "unknownDate": "Неизвестна дата",
+    "unknownValue": "Неизвестно",
+    "imagesLabel": "Снимки",
+    "imageSingular": "снимка",
+    "imagePlural": "снимки",
+    "locationLabel": "Локация",
+    "cameraLabel": "Камера",
+    "lensLabel": "Обектив"
+  },
+  "metadata": {
+    "siteDescription": "Статично фотографско портфолио, създадено с Next.js App Router.",
+    "photographyDescription": "Статично фотографско портфолио, генерирано от файловата система.",
+    "albumNotFoundDescription": "Търсеният албум не беше намерен."
+  }
+}

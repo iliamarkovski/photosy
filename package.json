@@ -6,10 +6,11 @@
     "dev": "next dev",
     "dev:webpack": "next dev --webpack",
     "dev:reset": "rm -rf .next && next dev",
-    "build": "pnpm run validate:photography && next build",
+    "build": "pnpm run validate:photography && pnpm run validate:i18n && next build",
     "start": "next start",
     "lint": "eslint",
-    "validate:photography": "node scripts/validate-photography.mjs"
+    "validate:photography": "node scripts/validate-photography.mjs",
+    "validate:i18n": "node scripts/validate-i18n.mjs"
   },
   "dependencies": {
     "jszip": "^3.10.1",

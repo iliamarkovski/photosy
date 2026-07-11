@@ -1,0 +1,58 @@
+{
+  "languageName": "English",
+  "nav": {
+    "home": "Home",
+    "photography": "Photography",
+    "protectedPhotography": "Protected Photography"
+  },
+  "home": {
+    "tagline": "Static, filesystem-driven portfolio galleries.",
+    "cta": "View photography"
+  },
+  "photography": {
+    "title": "Photography",
+    "description": "Albums are generated at build time by reading folders in public/content/photography. Add a new folder with images and metadata.json, then run next build.",
+    "emptyAlbums": "No albums found. Create folders in public/content/photography to generate this page.",
+    "filterByTitle": "Filter by title",
+    "searchPlaceholder": "Search album title",
+    "sort": "Sort",
+    "sortDateDesc": "Date (Newest first)",
+    "sortDateAsc": "Date (Oldest first)",
+    "sortNameAsc": "Name (A-Z)",
+    "sortNameDesc": "Name (Z-A)",
+    "noFilterResults": "No albums match your filter.",
+    "previousAlbum": "Previous album",
+    "nextAlbum": "Next album",
+    "albumNotFound": "Album not found",
+    "albumNotFoundDescription": "This album does not exist or has not been generated yet.",
+    "backToPhotography": "Back to photography",
+    "downloadAll": "Download all",
+    "downloading": "Preparing ZIP...",
+    "downloadFailed": "Unable to generate ZIP for this album.",
+    "protectedPageTitle": "Protected photography",
+    "protectedPageDescription": "Enter an album password to reveal protected images.",
+    "protectedNoMatches": "No protected album matches this password.",
+    "protectedNoAlbums": "No protected albums are currently configured.",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Enter album password",
+    "unlockButton": "Unlock album",
+    "wrongPassword": "Incorrect password. Please try again.",
+    "openAlbumPage": "Open album page",
+    "emptyAlbum": "This album is empty. Add image files to the folder and rebuild.",
+    "noThumbnail": "No thumbnail available",
+    "unknownLocation": "Unknown location",
+    "unknownDate": "Unknown date",
+    "unknownValue": "Unknown",
+    "imagesLabel": "Images",
+    "imageSingular": "image",
+    "imagePlural": "images",
+    "locationLabel": "Location",
+    "cameraLabel": "Camera",
+    "lensLabel": "Lens"
+  },
+  "metadata": {
+    "siteDescription": "A static photography portfolio built with Next.js App Router.",
+    "photographyDescription": "Static photography portfolio generated from filesystem albums.",
+    "albumNotFoundDescription": "The requested album was not found."
+  }
+}
