@@ -19,6 +19,29 @@ function toRel(targetPath) {
   return path.relative(process.cwd(), targetPath) || ".";
 }
 
+function isValidLocalizedString(value) {
+  if (typeof value === "string") {
+    return value.trim().length > 0;
+  }
+
+  if (!value || typeof value !== "object") {
+    return false;
+  }
+
+  const localized = value;
+  const enValid = typeof localized.en === "string" && localized.en.trim().length > 0;
+
+  if (!enValid) {
+    return false;
+  }
+
+  if (Object.prototype.hasOwnProperty.call(localized, "bg")) {
+    return typeof localized.bg === "string" && localized.bg.trim().length > 0;
+  }
+
+  return true;
+}
+
 async function fileExists(targetPath) {
   try {
     await fs.access(targetPath);
@@ -60,13 +83,22 @@ async function validateAlbum(albumPath, albumName) {
     return { albumName, issues };
   }
 
-  const requiredStringFields = [
+  const requiredLocalizedFields = [
     "title",
     "description",
-    "date",
     "location",
     "camera",
     "lens",
+  ];
+
+  for (const field of requiredLocalizedFields) {
+    if (!isValidLocalizedString(metadata[field])) {
+      issues.push(`metadata.${field} must be a non-empty string or { en, bg? } object`);
+    }
+  }
+
+  const requiredStringFields = [
+    "date",
     "thumbnail",
   ];
 

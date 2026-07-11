@@ -19,12 +19,27 @@ Example:
 
 ```json
 {
-  "title": "Iceland Roadtrip",
-  "description": "Driving around Iceland during winter.",
+  "title": {
+    "en": "Iceland Roadtrip",
+    "bg": "Исландско пътешествие"
+  },
+  "description": {
+    "en": "Driving around Iceland during winter.",
+    "bg": "Обиколка на Исландия през зимата."
+  },
   "date": "2025-02-18",
-  "location": "Iceland",
-  "camera": "Sony A7 IV",
-  "lens": "24-70 GM II",
+  "location": {
+    "en": "Iceland",
+    "bg": "Исландия"
+  },
+  "camera": {
+    "en": "Sony A7 IV",
+    "bg": "Sony A7 IV"
+  },
+  "lens": {
+    "en": "24-70 GM II",
+    "bg": "24-70 GM II"
+  },
   "thumbnail": "cover.jpg",
   "password": "secret123",
   "tags": ["Landscape", "Snow", "Travel"]
@@ -33,12 +48,12 @@ Example:
 
 Field notes:
 
-- title: Album display title.
-- description: Short album description text.
+- title: Non-empty string or object `{ en, bg? }`.
+- description: Non-empty string or object `{ en, bg? }`.
 - date: ISO date string (YYYY-MM-DD).
-- location: Where photos were captured.
-- camera: Camera body used.
-- lens: Lens used.
+- location: Non-empty string or object `{ en, bg? }`.
+- camera: Non-empty string or object `{ en, bg? }`.
+- lens: Non-empty string or object `{ en, bg? }`.
 - thumbnail: File name of cover image inside the same album folder.
 - password: Optional string. If present, album images are shown only after entering this password.
 - tags: Array of labels.

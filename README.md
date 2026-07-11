@@ -52,12 +52,27 @@ No CMS, no database, no API routes.
 
 ```json
 {
-	"title": "Iceland Roadtrip",
-	"description": "Driving around Iceland during winter.",
+	"title": {
+		"en": "Iceland Roadtrip",
+		"bg": "Исландско пътешествие"
+	},
+	"description": {
+		"en": "Driving around Iceland during winter.",
+		"bg": "Обиколка на Исландия през зимата."
+	},
 	"date": "2025-02-18",
-	"location": "Iceland",
-	"camera": "Sony A7 IV",
-	"lens": "24-70 GM II",
+	"location": {
+		"en": "Iceland",
+		"bg": "Исландия"
+	},
+	"camera": {
+		"en": "Sony A7 IV",
+		"bg": "Sony A7 IV"
+	},
+	"lens": {
+		"en": "24-70 GM II",
+		"bg": "24-70 GM II"
+	},
 	"thumbnail": "cover.jpg",
 	"password": "secret123",
 	"tags": ["Landscape", "Snow", "Travel"]
@@ -66,6 +81,7 @@ No CMS, no database, no API routes.
 
 The slug field is optional. If omitted, the folder name is used as the route slug.
 The password field is optional. When present, the album can be accessed through the protected page with password input.
+Localized `bg` values are optional. If missing, `en` values are used on `/bg` pages.
 
 If metadata is missing or partial, sensible fallbacks are used.
 

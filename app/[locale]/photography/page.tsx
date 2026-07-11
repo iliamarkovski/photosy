@@ -6,7 +6,7 @@ import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { AlbumsExplorer } from "@/components/photography/AlbumsExplorer";
 import { Breadcrumbs } from "@/components/photography/Breadcrumbs";
 import { getDictionary, isLocale, supportedLocales, type Locale } from "@/lib/i18n";
-import { getAllAlbums } from "@/lib/photography";
+import { getAllAlbumsByLocale } from "@/lib/photography";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -47,7 +47,7 @@ export default async function LocalizedPhotographyPage({ params }: PageProps) {
 
   const typedLocale = locale as Locale;
   const dict = getDictionary(typedLocale);
-  const albums = await getAllAlbums();
+  const albums = await getAllAlbumsByLocale(typedLocale);
   const publicAlbums = albums.filter((album) => !album.metadata.password);
 
   return (

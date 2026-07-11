@@ -1,8 +1,17 @@
 {
-  "title": "Test Album",
-  "description": "A tiny placeholder set to preview the portfolio UI.",
+  "title": {
+    "en": "Test Album",
+    "bg": "Тестов Албум"
+  },
+  "description": {
+    "en": "A tiny placeholder set to preview the portfolio UI.",
+    "bg": "Малък примерен набор за преглед на потребителския интерфейс на портфолиото."
+  },
   "date": "2026-07-10",
-  "location": "Studio",
+  "location": {
+    "en": "Studio",
+    "bg": "Студио"
+  },
   "camera": "Sony A7 IV",
   "lens": "35mm f/1.8",
   "thumbnail": "422910783_7823796827650038_3715364801611518256_n.jpg",

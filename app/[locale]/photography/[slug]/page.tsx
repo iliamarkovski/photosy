@@ -9,7 +9,7 @@ import { DownloadAlbumButton } from "@/components/photography/DownloadAlbumButto
 import { GalleryGrid } from "@/components/photography/GalleryGrid";
 import { Metadata as AlbumMetadataDetails } from "@/components/photography/Metadata";
 import { getDictionary, isLocale, supportedLocales, type Locale } from "@/lib/i18n";
-import { getAlbum, getAllAlbums } from "@/lib/photography";
+import { getAlbumByLocale, getAllAlbums } from "@/lib/photography";
 
 type PageProps = {
   params: Promise<{ locale: string; slug: string }>;
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { locale, slug } = await params;
   const typedLocale = isLocale(locale) ? locale : null;
   const dict = getDictionary(typedLocale ?? "en");
-  const album = await getAlbum(slug);
+  const album = await getAlbumByLocale(typedLocale ?? "en", slug);
 
   if (!album) {
     return {
@@ -68,7 +68,7 @@ export default async function LocalizedAlbumPage({ params }: PageProps) {
 
   const typedLocale = locale as Locale;
   const dict = getDictionary(typedLocale);
-  const album = await getAlbum(slug);
+  const album = await getAlbumByLocale(typedLocale, slug);
 
   if (!album) {
     notFound();

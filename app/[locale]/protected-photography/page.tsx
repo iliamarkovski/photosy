@@ -5,7 +5,7 @@ import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { Breadcrumbs } from "@/components/photography/Breadcrumbs";
 import { ProtectedPhotographyAccess } from "@/components/photography/ProtectedPhotographyAccess";
 import { getDictionary, isLocale, supportedLocales, type Locale } from "@/lib/i18n";
-import { getAllAlbums } from "@/lib/photography";
+import { getAllAlbumsByLocale } from "@/lib/photography";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -41,7 +41,7 @@ export default async function ProtectedPhotographyPage({ params }: PageProps) {
 
   const typedLocale = locale as Locale;
   const dict = getDictionary(typedLocale);
-  const albums = await getAllAlbums();
+  const albums = await getAllAlbumsByLocale(typedLocale);
   const protectedAlbums = albums
     .filter((album) => typeof album.metadata.password === "string" && album.metadata.password.length > 0)
     .map((album) => ({

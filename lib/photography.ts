@@ -4,6 +4,7 @@ import type { Dirent } from "node:fs";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 
+import type { Locale } from "@/lib/i18n";
 import type { Album, AlbumMetadata } from "@/types/photography";
 
 const PHOTOGRAPHY_ROOT = path.join(
@@ -54,6 +55,32 @@ function normalizeOptionalString(value: unknown): string | undefined {
   return normalized.length > 0 ? normalized : undefined;
 }
 
+function parseLocalizedString(
+  value: unknown,
+  fallback: string,
+): { en: string; bg?: string } {
+  if (typeof value === "string") {
+    return {
+      en: normalizeString(value, fallback),
+      bg: undefined,
+    };
+  }
+
+  if (value && typeof value === "object") {
+    const raw = value as Record<string, unknown>;
+
+    return {
+      en: normalizeString(raw.en, fallback),
+      bg: normalizeOptionalString(raw.bg),
+    };
+  }
+
+  return {
+    en: fallback,
+    bg: undefined,
+  };
+}
+
 function normalizeStringArray(value: unknown): string[] {
   if (!Array.isArray(value)) {
     return [];
@@ -67,12 +94,17 @@ function normalizeStringArray(value: unknown): string[] {
 function createFallbackMetadata(folderName: string): AlbumMetadata {
   return {
     title: toReadableTitle(folderName),
+    titleBg: undefined,
     slug: folderName,
     description: DEFAULT_DESCRIPTION,
+    descriptionBg: undefined,
     date: "",
     location: "",
+    locationBg: undefined,
     camera: "",
+    cameraBg: undefined,
     lens: "",
+    lensBg: undefined,
     thumbnail: "",
     password: undefined,
     tags: [],
@@ -95,18 +127,50 @@ function parseMetadata(
   const thumbnailExists = thumbnail
     ? availableFiles.includes(thumbnail)
     : false;
+  const titleValue = parseLocalizedString(raw.title, fallback.title);
+  const descriptionValue = parseLocalizedString(raw.description, fallback.description);
+  const locationValue = parseLocalizedString(raw.location, fallback.location);
+  const cameraValue = parseLocalizedString(raw.camera, fallback.camera);
+  const lensValue = parseLocalizedString(raw.lens, fallback.lens);
 
   return {
-    title: normalizeString(raw.title, fallback.title),
+    title: titleValue.en,
+    titleBg: titleValue.bg,
     slug: normalizeString(raw.slug, fallback.slug),
-    description: normalizeString(raw.description, fallback.description),
+    description: descriptionValue.en,
+    descriptionBg: descriptionValue.bg,
     date: normalizeString(raw.date),
-    location: normalizeString(raw.location),
-    camera: normalizeString(raw.camera),
-    lens: normalizeString(raw.lens),
+    location: locationValue.en,
+    locationBg: locationValue.bg,
+    camera: cameraValue.en,
+    cameraBg: cameraValue.bg,
+    lens: lensValue.en,
+    lensBg: lensValue.bg,
     thumbnail: thumbnailExists ? thumbnail : "",
     password: normalizeOptionalString(raw.password),
     tags: normalizeStringArray(raw.tags),
+  };
+}
+
+function localizeMetadata(metadata: AlbumMetadata, locale: Locale): AlbumMetadata {
+  if (locale !== "bg") {
+    return metadata;
+  }
+
+  return {
+    ...metadata,
+    title: metadata.titleBg ?? metadata.title,
+    description: metadata.descriptionBg ?? metadata.description,
+    location: metadata.locationBg ?? metadata.location,
+    camera: metadata.cameraBg ?? metadata.camera,
+    lens: metadata.lensBg ?? metadata.lens,
+  };
+}
+
+function localizeAlbum(album: Album, locale: Locale): Album {
+  return {
+    ...album,
+    metadata: localizeMetadata(album.metadata, locale),
   };
 }
 
@@ -196,6 +260,16 @@ export async function getAllAlbums(): Promise<Album[]> {
 export async function getAlbum(slug: string): Promise<Album | null> {
   const albums = await getAllAlbums();
   return albums.find((album) => album.metadata.slug === slug) ?? null;
+}
+
+export async function getAllAlbumsByLocale(locale: Locale): Promise<Album[]> {
+  const albums = await getAllAlbums();
+  return albums.map((album) => localizeAlbum(album, locale));
+}
+
+export async function getAlbumByLocale(locale: Locale, slug: string): Promise<Album | null> {
+  const album = await getAlbum(slug);
+  return album ? localizeAlbum(album, locale) : null;
 }
 
 export async function getAlbumImages(slug: string): Promise<string[]> {
