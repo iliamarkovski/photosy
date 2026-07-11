@@ -4,14 +4,16 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "pnpm run validate:photography && next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "validate:photography": "node scripts/validate-photography.mjs"
   },
   "dependencies": {
     "next": "16.2.10",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "yet-another-react-lightbox": "^3.32.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
