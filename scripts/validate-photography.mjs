@@ -1,7 +1,7 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 
-const ROOT = path.join(process.cwd(), "content", "photography");
+const ROOT = path.join(process.cwd(), "public", "content", "photography");
 const IMAGE_EXTENSIONS = new Set([
   ".jpg",
   ".jpeg",
