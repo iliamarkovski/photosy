@@ -6,13 +6,7 @@ import path from "node:path";
 
 import type { Album, AlbumMetadata } from "@/types/photography";
 
-const SOURCE_PHOTOGRAPHY_ROOT = path.join(
-  process.cwd(),
-  "content",
-  "photography",
-);
-
-const PUBLIC_PHOTOGRAPHY_ROOT = path.join(
+const PHOTOGRAPHY_ROOT = path.join(
   process.cwd(),
   "public",
   "content",
@@ -29,60 +23,6 @@ const IMAGE_EXTENSIONS = new Set([
 ]);
 
 const DEFAULT_DESCRIPTION = "A curated selection of photographs.";
-
-let sourceRootCache: string | null = null;
-let sourceRootPromise: Promise<string> | null = null;
-
-async function pathExists(targetPath: string): Promise<boolean> {
-  try {
-    await fs.access(targetPath);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-async function ensurePublicImageRoot(): Promise<string> {
-  const isProduction = process.env.NODE_ENV === "production";
-
-  if (!isProduction) {
-    sourceRootCache = null;
-  }
-
-  if (sourceRootCache) {
-    return sourceRootCache;
-  }
-
-  if (sourceRootPromise) {
-    return sourceRootPromise;
-  }
-
-  sourceRootPromise = (async () => {
-    const sourceExists = await pathExists(SOURCE_PHOTOGRAPHY_ROOT);
-
-    if (sourceExists) {
-      await fs.mkdir(path.dirname(PUBLIC_PHOTOGRAPHY_ROOT), { recursive: true });
-      await fs.mkdir(PUBLIC_PHOTOGRAPHY_ROOT, { recursive: true });
-      await fs.cp(SOURCE_PHOTOGRAPHY_ROOT, PUBLIC_PHOTOGRAPHY_ROOT, {
-        recursive: true,
-        force: true,
-      });
-
-      sourceRootCache = PUBLIC_PHOTOGRAPHY_ROOT;
-      return sourceRootCache;
-    }
-
-    sourceRootCache = PUBLIC_PHOTOGRAPHY_ROOT;
-    return sourceRootCache;
-  })();
-
-  try {
-    const resolved = await sourceRootPromise;
-    return resolved;
-  } finally {
-    sourceRootPromise = null;
-  }
-}
 
 function isImageFile(fileName: string): boolean {
   return IMAGE_EXTENSIONS.has(path.extname(fileName).toLowerCase());
@@ -229,11 +169,10 @@ function sortByDateDescending(albums: Album[]): Album[] {
 }
 
 export async function getAllAlbums(): Promise<Album[]> {
-  const resolvedRoot = await ensurePublicImageRoot();
   let entries: Dirent[] = [];
 
   try {
-    entries = await fs.readdir(resolvedRoot, { withFileTypes: true });
+    entries = await fs.readdir(PHOTOGRAPHY_ROOT, { withFileTypes: true });
   } catch {
     return [];
   }
@@ -243,7 +182,7 @@ export async function getAllAlbums(): Promise<Album[]> {
     .map((entry) => entry.name);
 
   const albums = await Promise.all(
-    folderNames.map((folderName) => readAlbumFolder(resolvedRoot, folderName)),
+    folderNames.map((folderName) => readAlbumFolder(PHOTOGRAPHY_ROOT, folderName)),
   );
 
   return sortByDateDescending(albums.filter((album): album is Album => album !== null));

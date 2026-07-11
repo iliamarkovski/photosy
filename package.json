@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:webpack": "next dev --webpack",
+    "dev:reset": "rm -rf .next && next dev",
     "build": "pnpm run validate:photography && next build",
     "start": "next start",
     "lint": "eslint",

@@ -21,23 +21,24 @@ Open [http://localhost:3000](http://localhost:3000) and visit `/photography`.
 Create album folders under:
 
 ```text
-content/photography/
+public/content/photography/
 ```
 
 Example:
 
 ```text
-content/
-	photography/
-		iceland-roadtrip/
-			metadata.json
-			cover.jpg
-			image01.jpg
-			image02.jpg
-		tokyo-night/
-			metadata.json
-			cover.jpg
-			image01.jpg
+public/
+	content/
+		photography/
+			iceland-roadtrip/
+				metadata.json
+				cover.jpg
+				image01.jpg
+				image02.jpg
+			tokyo-night/
+				metadata.json
+				cover.jpg
+				image01.jpg
 ```
 
 Each folder is discovered automatically at build time and generates:
@@ -46,8 +47,6 @@ Each folder is discovered automatically at build time and generates:
 - `/photography/[slug]`
 
 No CMS, no database, no API routes.
-
-At build time, content/photography is mirrored into public/content/photography so images remain fully static and compatible with Next Image optimization.
 
 ## metadata.json format
 
