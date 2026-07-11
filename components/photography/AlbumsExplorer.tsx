@@ -87,7 +87,7 @@ export function AlbumsExplorer({ albums, locale }: AlbumsExplorerProps) {
       <div className="flex flex-col gap-4 rounded-2xl border border-black/10 bg-white/80 p-4 shadow-sm sm:flex-row sm:items-end sm:justify-between dark:border-white/10 dark:bg-zinc-900/80">
         <label className="flex w-full flex-col gap-2 sm:max-w-md">
           <span className="text-sm font-medium text-zinc-700 dark:text-zinc-200">
-            {dict.photography.filterByTitle}
+            {dict.albums.filterByTitle}
           </span>
           <input
             type="text"
@@ -97,14 +97,14 @@ export function AlbumsExplorer({ albums, locale }: AlbumsExplorerProps) {
               setTitleFilter(nextFilter);
               updateQueryParams(nextFilter, sortMode);
             }}
-            placeholder={dict.photography.searchPlaceholder}
+            placeholder={dict.albums.searchPlaceholder}
             className="rounded-xl border border-black/15 bg-white px-3 py-2 text-sm text-zinc-900 outline-none transition focus:border-zinc-400 dark:border-white/20 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:border-zinc-500"
           />
         </label>
 
         <label className="flex flex-col gap-2 sm:w-56">
           <span className="text-sm font-medium text-zinc-700 dark:text-zinc-200">
-            {dict.photography.sort}
+            {dict.albums.sort}
           </span>
           <select
             value={sortMode}
@@ -115,17 +115,17 @@ export function AlbumsExplorer({ albums, locale }: AlbumsExplorerProps) {
             }}
             className="rounded-xl border border-black/15 bg-white px-3 py-2 text-sm text-zinc-900 outline-none transition focus:border-zinc-400 dark:border-white/20 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:border-zinc-500"
           >
-            <option value="date-desc">{dict.photography.sortDateDesc}</option>
-            <option value="date-asc">{dict.photography.sortDateAsc}</option>
-            <option value="name-asc">{dict.photography.sortNameAsc}</option>
-            <option value="name-desc">{dict.photography.sortNameDesc}</option>
+            <option value="date-desc">{dict.albums.sortDateDesc}</option>
+            <option value="date-asc">{dict.albums.sortDateAsc}</option>
+            <option value="name-asc">{dict.albums.sortNameAsc}</option>
+            <option value="name-desc">{dict.albums.sortNameDesc}</option>
           </select>
         </label>
       </div>
 
       {filteredAlbums.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-black/20 bg-white/60 p-10 text-center text-sm text-zinc-500 dark:border-white/20 dark:bg-zinc-900/60 dark:text-zinc-400">
-          {dict.photography.noFilterResults}
+          {dict.albums.noFilterResults}
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">

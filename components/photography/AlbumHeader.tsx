@@ -20,7 +20,7 @@ export function AlbumHeader({ album, locale }: AlbumHeaderProps) {
         {metadata.description}
       </p>
       <p className="text-sm text-zinc-500 dark:text-zinc-400">
-        {formatDate(metadata.date, locale, dict.photography.unknownDate)}
+        {formatDate(metadata.date, locale, dict.albums.unknownDate)}
       </p>
     </header>
   );

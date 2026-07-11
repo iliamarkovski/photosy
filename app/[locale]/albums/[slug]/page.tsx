@@ -9,7 +9,7 @@ import { DownloadAlbumButton } from "@/components/photography/DownloadAlbumButto
 import { GalleryGrid } from "@/components/photography/GalleryGrid";
 import { Metadata as AlbumMetadataDetails } from "@/components/photography/Metadata";
 import { getDictionary, isLocale, supportedLocales, type Locale } from "@/lib/i18n";
-import { getAlbumByLocale, getAllAlbums } from "@/lib/photography";
+import { getAlbumByLocale, getAllAlbums } from "@/lib/album";
 
 type PageProps = {
   params: Promise<{ locale: string; slug: string }>;
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!album || album.metadata.password) {
     return {
-      title: dict.photography.albumNotFound,
+      title: dict.albums.albumNotFound,
       description: dict.metadata.albumNotFoundDescription,
     };
   }
@@ -81,14 +81,14 @@ export default async function LocalizedAlbumPage({ params }: PageProps) {
         <Breadcrumbs
           items={[
             { href: `/${typedLocale}`, label: dict.nav.home },
-            { href: `/${typedLocale}/photography`, label: dict.nav.photography },
+            { href: `/${typedLocale}/albums`, label: dict.nav.albums },
             { label: album.metadata.title },
           ]}
         />
         <LocaleSwitcher
           locale={typedLocale}
-          enHref={`/en/photography/${album.metadata.slug}`}
-          bgHref={`/bg/photography/${album.metadata.slug}`}
+          enHref={`/en/albums/${album.metadata.slug}`}
+          bgHref={`/bg/albums/${album.metadata.slug}`}
         />
       </div>
 
@@ -100,10 +100,10 @@ export default async function LocalizedAlbumPage({ params }: PageProps) {
       <div className="flex flex-wrap items-center gap-3 border-t border-black/10 pt-8 dark:border-white/10">
         <DownloadAlbumButton albumTitle={album.metadata.title} images={album.images} locale={typedLocale} />
         <Link
-          href={`/${typedLocale}/photography`}
+          href={`/${typedLocale}/albums`}
           className="inline-flex rounded-full border border-black/10 bg-white/70 px-5 py-2 text-sm font-medium transition-colors hover:bg-white dark:border-white/10 dark:bg-zinc-900/70 dark:hover:bg-zinc-900"
         >
-          {dict.photography.backToPhotography}
+          {dict.albums.backToAlbums}
         </Link>
       </div>
     </main>

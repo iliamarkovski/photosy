@@ -1,7 +1,7 @@
 export type NavDictionary = {
   home: string;
-  photography: string;
-  protectedPhotography: string;
+  albums: string;
+  protectedAlbums: string;
 };
 
 export type HomeDictionary = {
@@ -9,7 +9,7 @@ export type HomeDictionary = {
   cta: string;
 };
 
-export type PhotographyDictionary = {
+export type AlbumsDictionary = {
   title: string;
   description: string;
   emptyAlbums: string;
@@ -25,7 +25,7 @@ export type PhotographyDictionary = {
   nextAlbum: string;
   albumNotFound: string;
   albumNotFoundDescription: string;
-  backToPhotography: string;
+  backToAlbums: string;
   downloadAll: string;
   downloading: string;
   downloadFailed: string;
@@ -53,7 +53,7 @@ export type PhotographyDictionary = {
 
 export type MetadataDictionary = {
   siteDescription: string;
-  photographyDescription: string;
+  albumsDescription: string;
   albumNotFoundDescription: string;
 };
 
@@ -61,6 +61,6 @@ export type Dictionary = {
   languageName: string;
   nav: NavDictionary;
   home: HomeDictionary;
-  photography: PhotographyDictionary;
+  albums: AlbumsDictionary;
   metadata: MetadataDictionary;
 };

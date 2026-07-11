@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     default: "Photosy",
     template: "%s | Photosy",
   },
-  description: "A static photography portfolio built with Next.js App Router.",
+  description: "A static albums portfolio built with Next.js App Router.",
 };
 
 export default function RootLayout({

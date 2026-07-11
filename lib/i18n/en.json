@@ -2,15 +2,15 @@
   "languageName": "English",
   "nav": {
     "home": "Home",
-    "photography": "Photography",
-    "protectedPhotography": "Protected Photography"
+    "albums": "Albums",
+    "protectedAlbums": "Protected Albums"
   },
   "home": {
     "tagline": "Static, filesystem-driven portfolio galleries.",
-    "cta": "View photography"
+    "cta": "View albums"
   },
-  "photography": {
-    "title": "Photography",
+  "albums": {
+    "title": "Albums",
     "description": "Albums are generated at build time by reading folders in public/content/photography. Add a new folder with images and metadata.json, then run next build.",
     "emptyAlbums": "No albums found. Create folders in public/content/photography to generate this page.",
     "filterByTitle": "Filter by title",
@@ -25,11 +25,11 @@
     "nextAlbum": "Next album",
     "albumNotFound": "Album not found",
     "albumNotFoundDescription": "This album does not exist or has not been generated yet.",
-    "backToPhotography": "Back to photography",
+    "backToAlbums": "Back to albums",
     "downloadAll": "Download all",
     "downloading": "Preparing ZIP...",
     "downloadFailed": "Unable to generate ZIP for this album.",
-    "protectedPageTitle": "Protected photography",
+    "protectedPageTitle": "Protected albums",
     "protectedPageDescription": "Enter an album password to reveal protected images.",
     "protectedNoMatches": "No protected album matches this password.",
     "protectedNoAlbums": "No protected albums are currently configured.",
@@ -51,8 +51,8 @@
     "lensLabel": "Lens"
   },
   "metadata": {
-    "siteDescription": "A static photography portfolio built with Next.js App Router.",
-    "photographyDescription": "Static photography portfolio generated from filesystem albums.",
+    "siteDescription": "A static albums portfolio built with Next.js App Router.",
+    "albumsDescription": "Static albums portfolio generated from filesystem folders.",
     "albumNotFoundDescription": "The requested album was not found."
   }
 }

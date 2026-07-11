@@ -64,7 +64,7 @@ export function DownloadAlbumButton({ albumTitle, images, locale }: DownloadAlbu
       }
 
       if (addedCount === 0) {
-        window.alert(dict.photography.downloadFailed);
+        window.alert(dict.albums.downloadFailed);
         return;
       }
 
@@ -78,7 +78,7 @@ export function DownloadAlbumButton({ albumTitle, images, locale }: DownloadAlbu
 
       URL.revokeObjectURL(objectUrl);
     } catch {
-      window.alert(dict.photography.downloadFailed);
+      window.alert(dict.albums.downloadFailed);
     } finally {
       setIsDownloading(false);
     }
@@ -91,7 +91,7 @@ export function DownloadAlbumButton({ albumTitle, images, locale }: DownloadAlbu
       disabled={isDownloading || images.length === 0}
       className="inline-flex rounded-full border border-black/10 bg-white/70 px-5 py-2 text-sm font-medium transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-60 dark:border-white/10 dark:bg-zinc-900/70 dark:hover:bg-zinc-900"
     >
-      {isDownloading ? dict.photography.downloading : dict.photography.downloadAll}
+      {isDownloading ? dict.albums.downloading : dict.albums.downloadAll}
     </button>
   );
 }

@@ -3,9 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "rm -rf .next && next dev",
     "dev:webpack": "next dev --webpack",
-    "dev:reset": "rm -rf .next && next dev",
     "build": "pnpm run validate:photography && pnpm run validate:i18n && next build",
     "start": "next start",
     "lint": "eslint",

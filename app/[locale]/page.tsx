@@ -46,7 +46,7 @@ export default async function LocalizedHomePage({ params }: PageProps) {
       </h1>
       <p className="mt-3 max-w-2xl text-zinc-600 dark:text-zinc-300">{dict.home.tagline}</p>
       <Link
-        href={`/${typedLocale}/photography`}
+        href={`/${typedLocale}/albums`}
         className="mt-8 rounded-full border border-black/10 px-6 py-2 text-sm font-medium transition-colors hover:bg-zinc-100 dark:border-white/15 dark:hover:bg-zinc-800"
       >
         {dict.home.cta}

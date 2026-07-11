@@ -10,10 +10,10 @@ type MetadataProps = {
 export function Metadata({ metadata, imageCount, locale }: MetadataProps) {
   const dict = getDictionary(locale);
   const items: Array<{ label: string; value: string }> = [
-    { label: dict.photography.locationLabel, value: metadata.location || dict.photography.unknownValue },
-    { label: dict.photography.cameraLabel, value: metadata.camera || dict.photography.unknownValue },
-    { label: dict.photography.lensLabel, value: metadata.lens || dict.photography.unknownValue },
-    { label: dict.photography.imagesLabel, value: String(imageCount) },
+    { label: dict.albums.locationLabel, value: metadata.location || dict.albums.unknownValue },
+    { label: dict.albums.cameraLabel, value: metadata.camera || dict.albums.unknownValue },
+    { label: dict.albums.lensLabel, value: metadata.lens || dict.albums.unknownValue },
+    { label: dict.albums.imagesLabel, value: String(imageCount) },
   ];
 
   return (

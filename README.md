@@ -88,10 +88,10 @@ If metadata is missing or partial, sensible fallbacks are used.
 ## Protected Albums
 
 - Localized pages:
-	- `/en/protected-photography`
-	- `/bg/protected-photography`
+	- `/en/protected-album`
+	- `/bg/protected-album`
 - Legacy redirect:
-	- `/protected-photography` redirects to `/en/protected-photography`
+	- `/protected-album` redirects to `/en/protected-album`
 - Entering a matching album password reveals images from albums that use that password.
 
 ## Build

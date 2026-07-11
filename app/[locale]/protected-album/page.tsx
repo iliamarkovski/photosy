@@ -3,9 +3,9 @@ import { notFound } from "next/navigation";
 
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { Breadcrumbs } from "@/components/photography/Breadcrumbs";
-import { ProtectedPhotographyAccess } from "@/components/photography/ProtectedPhotographyAccess";
+import { ProtectedAlbumAccess } from "@/components/photography/ProtectedAlbumAccess";
 import { getDictionary, isLocale, supportedLocales, type Locale } from "@/lib/i18n";
-import { getAllAlbumsByLocale } from "@/lib/photography";
+import { getAllAlbumsByLocale } from "@/lib/album";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -27,12 +27,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const dict = getDictionary(locale);
 
   return {
-    title: dict.nav.protectedPhotography,
-    description: dict.photography.protectedPageDescription,
+    title: dict.nav.protectedAlbums,
+    description: dict.albums.protectedPageDescription,
   };
 }
 
-export default async function ProtectedPhotographyPage({ params }: PageProps) {
+export default async function ProtectedAlbumPage({ params }: PageProps) {
   const { locale } = await params;
 
   if (!isLocale(locale)) {
@@ -58,27 +58,27 @@ export default async function ProtectedPhotographyPage({ params }: PageProps) {
         <Breadcrumbs
           items={[
             { href: `/${typedLocale}`, label: dict.nav.home },
-            { href: `/${typedLocale}/photography`, label: dict.nav.photography },
-            { label: dict.nav.protectedPhotography },
+            { href: `/${typedLocale}/albums`, label: dict.nav.albums },
+            { label: dict.nav.protectedAlbums },
           ]}
         />
         <LocaleSwitcher
           locale={typedLocale}
-          enHref="/en/protected-photography"
-          bgHref="/bg/protected-photography"
+          enHref="/en/protected-albums"
+          bgHref="/bg/protected-albums"
         />
       </div>
 
       <section className="space-y-3">
         <h1 className="text-3xl font-semibold tracking-tight text-zinc-900 md:text-5xl dark:text-zinc-100">
-          {dict.photography.protectedPageTitle}
+          {dict.albums.protectedPageTitle}
         </h1>
         <p className="max-w-3xl text-base text-zinc-600 md:text-lg dark:text-zinc-300">
-          {dict.photography.protectedPageDescription}
+          {dict.albums.protectedPageDescription}
         </p>
       </section>
 
-      <ProtectedPhotographyAccess locale={typedLocale} albums={protectedAlbums} />
+      <ProtectedAlbumAccess locale={typedLocale} albums={protectedAlbums} />
     </main>
   );
 }

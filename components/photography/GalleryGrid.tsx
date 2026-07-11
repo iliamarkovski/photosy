@@ -26,7 +26,7 @@ export function GalleryGrid({ albumTitle, images, locale }: GalleryGridProps) {
   if (images.length === 0) {
     return (
       <section className="rounded-2xl border border-dashed border-black/20 bg-white/60 p-10 text-center text-sm text-zinc-500 dark:border-white/20 dark:bg-zinc-900/60 dark:text-zinc-400">
-        {dict.photography.emptyAlbum}
+        {dict.albums.emptyAlbum}
       </section>
     );
   }

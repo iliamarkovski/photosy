@@ -6,7 +6,7 @@ import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { AlbumsExplorer } from "@/components/photography/AlbumsExplorer";
 import { Breadcrumbs } from "@/components/photography/Breadcrumbs";
 import { getDictionary, isLocale, supportedLocales, type Locale } from "@/lib/i18n";
-import { getAllAlbumsByLocale } from "@/lib/photography";
+import { getAllAlbumsByLocale } from "@/lib/album";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -28,17 +28,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const dict = getDictionary(locale);
 
   return {
-    title: dict.photography.title,
-    description: dict.metadata.photographyDescription,
+    title: dict.albums.title,
+    description: dict.metadata.albumsDescription,
     openGraph: {
-      title: dict.photography.title,
-      description: dict.metadata.photographyDescription,
+      title: dict.albums.title,
+      description: dict.metadata.albumsDescription,
       type: "website",
     },
   };
 }
 
-export default async function LocalizedPhotographyPage({ params }: PageProps) {
+export default async function LocalizedAlbumsPage({ params }: PageProps) {
   const { locale } = await params;
 
   if (!isLocale(locale)) {
@@ -56,30 +56,30 @@ export default async function LocalizedPhotographyPage({ params }: PageProps) {
         <Breadcrumbs
           items={[
             { href: `/${typedLocale}`, label: dict.nav.home },
-            { label: dict.nav.photography },
+            { label: dict.nav.albums },
           ]}
         />
-        <LocaleSwitcher locale={typedLocale} enHref="/en/photography" bgHref="/bg/photography" />
+        <LocaleSwitcher locale={typedLocale} enHref="/en/albums" bgHref="/bg/albums" />
       </div>
 
       <section className="space-y-4">
         <h1 className="text-3xl font-semibold tracking-tight text-zinc-900 md:text-5xl dark:text-zinc-100">
-          {dict.photography.title}
+          {dict.albums.title}
         </h1>
         <p className="max-w-3xl text-base text-zinc-600 md:text-lg dark:text-zinc-300">
-          {dict.photography.description}
+          {dict.albums.description}
         </p>
         <Link
-          href={`/${typedLocale}/protected-photography`}
+          href={`/${typedLocale}/protected-album`}
           className="inline-flex rounded-full border border-black/10 bg-white/70 px-5 py-2 text-sm font-medium transition-colors hover:bg-white dark:border-white/10 dark:bg-zinc-900/70 dark:hover:bg-zinc-900"
         >
-          {dict.nav.protectedPhotography}
+          {dict.nav.protectedAlbums}
         </Link>
       </section>
 
       {publicAlbums.length === 0 ? (
         <section className="rounded-2xl border border-dashed border-black/20 bg-white/60 p-12 text-center text-zinc-500 dark:border-white/20 dark:bg-zinc-900/60 dark:text-zinc-400">
-          {dict.photography.emptyAlbums}
+          {dict.albums.emptyAlbums}
         </section>
       ) : (
         <AlbumsExplorer albums={publicAlbums} locale={typedLocale} />

@@ -2,15 +2,15 @@
   "languageName": "Български",
   "nav": {
     "home": "Начало",
-    "photography": "Фотография",
-    "protectedPhotography": "Защитена фотография"
+    "albums": "Албуми",
+    "protectedAlbums": "Защитени албуми"
   },
   "home": {
     "tagline": "Статични портфолио галерии, генерирани от файловата система.",
-    "cta": "Виж фотографиите"
+    "cta": "Виж албумите"
   },
-  "photography": {
-    "title": "Фотография",
+  "albums": {
+    "title": "Албуми",
     "description": "Албумите се генерират при build чрез прочитане на папките в public/content/photography. Добавете нова папка със снимки и metadata.json, след което стартирайте next build.",
     "emptyAlbums": "Няма намерени албуми. Създайте папки в public/content/photography, за да се генерира тази страница.",
     "filterByTitle": "Филтър по заглавие",
@@ -25,11 +25,11 @@
     "nextAlbum": "Следващ албум",
     "albumNotFound": "Албумът не е намерен",
     "albumNotFoundDescription": "Този албум не съществува или все още не е генериран.",
-    "backToPhotography": "Обратно към фотография",
+    "backToAlbums": "Обратно към албумите",
     "downloadAll": "Изтегли всички",
     "downloading": "Подготвяне на ZIP...",
     "downloadFailed": "Неуспешно генериране на ZIP за този албум.",
-    "protectedPageTitle": "Защитена фотография",
+    "protectedPageTitle": "Защитени албуми",
     "protectedPageDescription": "Въведете парола за албум, за да видите защитените снимки.",
     "protectedNoMatches": "Няма защитен албум с тази парола.",
     "protectedNoAlbums": "В момента няма конфигурирани защитени албуми.",
@@ -51,8 +51,8 @@
     "lensLabel": "Обектив"
   },
   "metadata": {
-    "siteDescription": "Статично фотографско портфолио, създадено с Next.js App Router.",
-    "photographyDescription": "Статично фотографско портфолио, генерирано от файловата система.",
+    "siteDescription": "Статично портфолио с албуми, създадено с Next.js App Router.",
+    "albumsDescription": "Статично портфолио с албуми, генерирано от файловата система.",
     "albumNotFoundDescription": "Търсеният албум не беше намерен."
   }
 }

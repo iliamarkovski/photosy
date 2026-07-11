@@ -15,16 +15,16 @@ export default function LocalizedAlbumNotFound() {
   return (
     <main className="mx-auto flex min-h-[65vh] w-full max-w-4xl flex-col items-center justify-center px-6 text-center">
       <h1 className="text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
-        {dict.photography.albumNotFound}
+        {dict.albums.albumNotFound}
       </h1>
       <p className="mt-3 text-zinc-600 dark:text-zinc-300">
-        {dict.photography.albumNotFoundDescription}
+        {dict.albums.albumNotFoundDescription}
       </p>
       <Link
-        href={`/${typedLocale}/photography`}
+        href={`/${typedLocale}/albums`}
         className="mt-6 rounded-full border border-black/10 px-5 py-2 text-sm font-medium transition-colors hover:bg-zinc-100 dark:border-white/15 dark:hover:bg-zinc-800"
       >
-        {dict.photography.backToPhotography}
+        {dict.albums.backToAlbums}
       </Link>
     </main>
   );

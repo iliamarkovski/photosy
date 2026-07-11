@@ -14,15 +14,15 @@ export function AlbumCard({ album, locale }: AlbumCardProps) {
   const { metadata } = album;
   const dict = getDictionary(locale);
   const imageLabel = album.imageCount === 1
-    ? dict.photography.imageSingular
-    : dict.photography.imagePlural;
+    ? dict.albums.imageSingular
+    : dict.albums.imagePlural;
 
   return (
     <Link
-      href={`/${locale}/photography/${metadata.slug}`}
+      href={`/${locale}/albums/${metadata.slug}`}
       className="group overflow-hidden rounded-2xl border border-black/10 bg-white/80 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-white/10 dark:bg-zinc-900/80"
     >
-      <div className="relative aspect-[4/3] overflow-hidden bg-zinc-200/70 dark:bg-zinc-800/70">
+      <div className="relative aspect-4/3 overflow-hidden bg-zinc-200/70 dark:bg-zinc-800/70">
         {album.thumbnailSrc ? (
           <Image
             src={album.thumbnailSrc}
@@ -35,7 +35,7 @@ export function AlbumCard({ album, locale }: AlbumCardProps) {
           />
         ) : (
           <div className="flex h-full items-center justify-center text-sm text-zinc-600 dark:text-zinc-400">
-            {dict.photography.noThumbnail}
+            {dict.albums.noThumbnail}
           </div>
         )}
       </div>
@@ -49,8 +49,8 @@ export function AlbumCard({ album, locale }: AlbumCardProps) {
         </p>
 
         <div className="space-y-1 text-sm text-zinc-500 dark:text-zinc-400">
-          <p>{metadata.location || dict.photography.unknownLocation}</p>
-          <p>{formatDate(metadata.date, locale, dict.photography.unknownDate)}</p>
+          <p>{metadata.location || dict.albums.unknownLocation}</p>
+          <p>{formatDate(metadata.date, locale, dict.albums.unknownDate)}</p>
           <p>{album.imageCount} {imageLabel}</p>
         </div>
       </div>

@@ -20,7 +20,7 @@ type ProtectedPhotographyAccessProps = {
   albums: ProtectedAlbum[];
 };
 
-export function ProtectedPhotographyAccess({ locale, albums }: ProtectedPhotographyAccessProps) {
+export function ProtectedAlbumAccess({ locale, albums }: ProtectedPhotographyAccessProps) {
   const dict = getDictionary(locale);
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -37,7 +37,7 @@ export function ProtectedPhotographyAccess({ locale, albums }: ProtectedPhotogra
   if (albums.length === 0) {
     return (
       <section className="rounded-2xl border border-dashed border-black/20 bg-white/60 p-12 text-center text-zinc-500 dark:border-white/20 dark:bg-zinc-900/60 dark:text-zinc-400">
-        {dict.photography.protectedNoAlbums}
+        {dict.albums.protectedNoAlbums}
       </section>
     );
   }
@@ -51,7 +51,7 @@ export function ProtectedPhotographyAccess({ locale, albums }: ProtectedPhotogra
 
           const trimmed = password.trim();
           if (!trimmed) {
-            setError(dict.photography.wrongPassword);
+            setError(dict.albums.wrongPassword);
             setActivePassword(null);
             return;
           }
@@ -59,7 +59,7 @@ export function ProtectedPhotographyAccess({ locale, albums }: ProtectedPhotogra
           const hasMatch = albums.some((album) => album.password === trimmed);
 
           if (!hasMatch) {
-            setError(dict.photography.protectedNoMatches);
+            setError(dict.albums.protectedNoMatches);
             setActivePassword(null);
             return;
           }
@@ -70,7 +70,7 @@ export function ProtectedPhotographyAccess({ locale, albums }: ProtectedPhotogra
       >
         <label className="flex flex-col gap-2">
           <span className="text-sm font-medium text-zinc-700 dark:text-zinc-200">
-            {dict.photography.passwordLabel}
+            {dict.albums.passwordLabel}
           </span>
           <input
             type="password"
@@ -81,7 +81,7 @@ export function ProtectedPhotographyAccess({ locale, albums }: ProtectedPhotogra
                 setError(null);
               }
             }}
-            placeholder={dict.photography.passwordPlaceholder}
+            placeholder={dict.albums.passwordPlaceholder}
             className="rounded-xl border border-black/15 bg-white px-3 py-2 text-sm text-zinc-900 outline-none transition focus:border-zinc-400 dark:border-white/20 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:border-zinc-500"
           />
         </label>
@@ -92,7 +92,7 @@ export function ProtectedPhotographyAccess({ locale, albums }: ProtectedPhotogra
           type="submit"
           className="mt-4 inline-flex rounded-full border border-black/10 bg-white/70 px-5 py-2 text-sm font-medium transition-colors hover:bg-white dark:border-white/10 dark:bg-zinc-900/70 dark:hover:bg-zinc-900"
         >
-          {dict.photography.unlockButton}
+          {dict.albums.unlockButton}
         </button>
       </form>
 
@@ -113,10 +113,10 @@ export function ProtectedPhotographyAccess({ locale, albums }: ProtectedPhotogra
           <div className="flex flex-wrap items-center gap-3 border-t border-black/10 pt-6 dark:border-white/10">
             <DownloadAlbumButton albumTitle={album.title} images={album.images} locale={locale} />
             <Link
-              href={`/${locale}/photography/${album.slug}`}
+              href={`/${locale}/albums/${album.slug}`}
               className="inline-flex rounded-full border border-black/10 bg-white/70 px-5 py-2 text-sm font-medium transition-colors hover:bg-white dark:border-white/10 dark:bg-zinc-900/70 dark:hover:bg-zinc-900"
             >
-              {dict.photography.openAlbumPage}
+              {dict.albums.openAlbumPage}
             </Link>
           </div>
         </article>
